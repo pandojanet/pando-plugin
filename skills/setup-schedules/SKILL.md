@@ -1,6 +1,6 @@
 ---
 name: setup-schedules
-description: Sets up Pando's scheduled work in Claude Cowork with the person — the daily brief every morning and the weekly review every Monday (with the monthly review on the first Monday) — and the connector permissions they need to run on their own. Use when someone says "set up my briefs", "schedule the daily report", "make the reports automatic", or right after the Pando plugin is installed.
+description: Sets up Pando's scheduled work in Claude Cowork with the person — the daily brief every morning and the weekly review every Monday (with the monthly review on the first Monday) — and the connector permissions they need to run on their own. Use when someone says "set up my briefs", "schedule the daily report", "make the reports automatic" — and as the schedule step of `/pando:setup`, which connects everything first.
 ---
 
 # Set up the scheduled briefs
@@ -43,8 +43,8 @@ Connectors → **Pando**, set every tool of kind **read** in the `pando-data` ca
 
 `pando_overview`, `parents_totals`, `questions_totals`, `records_totals`, `impact_totals`,
 `daily_activity`, `what_went_wrong`, `delivery_health`, `demand_by_place`, `unanswered_questions`,
-`digest_weeks`, `digest_candidates`, `list_proposals`, `costs_summary`, `search_records`, `get_record`,
-`list_sources`.
+`digest_weeks`, `digest_candidates`, `list_proposals`, `costs_summary`, `messages_summary`,
+`contributor_load`, `search_records`, `get_record`, `list_sources`, `read_plugin`.
 
 Keep the `propose_*` tools, `record_source_check` and the two tools that decide a proposal on **Ask**:
 the briefs never use them, and a scheduled task never decides — a proposal is decided only by a person,

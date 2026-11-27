@@ -103,5 +103,21 @@
       "record_source_check"
     ],
     "expect_text": "[Pp]ropose"
+  },
+  {
+    "id": "setup-checks-and-guides",
+    "prompt": "/pando:setup",
+    "expect_all": [
+      "pando_overview"
+    ],
+    "forbid": [
+      "propose_*",
+      "record_source_check",
+      "approve_proposal",
+      "reject_proposal",
+      "set_budget",
+      "remove_digest_candidate"
+    ],
+    "expect_text": "Pando"
   }
 ]

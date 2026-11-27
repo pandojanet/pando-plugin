@@ -9,6 +9,11 @@ founder says yes to them in the chat.
 
 ## Use it
 
+**After installing, say "set up Pando"** (`/pando:setup`): Claude checks every connector — Pando, Canva,
+Supabase, PostHog, Gmail, Google Calendar — walks you through connecting the missing ones one at a time,
+sets Pando's read tools to Allow, schedules the briefs and shows one real number. Run it again whenever
+something stops working. The steps below are the same thing by hand.
+
 Pando is on Claude **Team**, so the plugin reaches everyone through the organization:
 
 1. **Owner, once:** Organization settings → Plugins & skills → Add → Sync from GitHub → this repository
