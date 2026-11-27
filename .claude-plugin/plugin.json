@@ -1,0 +1,22 @@
+{
+  "name": "pando",
+  "displayName": "Pando",
+  "version": "0.8.0",
+  "description": "Pando's team inside Claude: the daily brief, weekly and monthly reviews, research, fact checks, partner outreach and social posts, from Pando's own numbers and records. Every change is a proposal the founder decides in the chat.",
+  "author": {
+    "name": "QuitCode"
+  },
+  "homepage": "https://pando.is",
+  "keywords": [
+    "pando",
+    "parents",
+    "pasadena",
+    "sms",
+    "daily-brief",
+    "weekly-review",
+    "research",
+    "partners"
+  ],
+  "icon": "./assets/pando.png",
+  "license": "UNLICENSED"
+}

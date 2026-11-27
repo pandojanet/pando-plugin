@@ -1,0 +1,23 @@
+{
+  "name": "pando",
+  "owner": {
+    "name": "QuitCode"
+  },
+  "description": "Pando's plugin for Claude, built by QuitCode.",
+  "plugins": [
+    {
+      "name": "pando",
+      "source": "./",
+      "displayName": "Pando",
+      "description": "The daily brief, reviews, research and outreach for Pando, in Claude, from Pando's own data.",
+      "homepage": "https://pando.is",
+      "category": "productivity",
+      "tags": [
+        "pando",
+        "parents",
+        "briefs",
+        "research"
+      ]
+    }
+  ]
+}
