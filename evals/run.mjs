@@ -35,7 +35,7 @@ for (const t of tasks) {
       "-p", t.prompt,
       "--plugin-dir", path.resolve(pluginDir),
       "--model", model,
-      "--allowedTools", "mcp__plugin_pando_pando", "Agent", "Task", "Read", "WebSearch", "WebFetch",
+      "--allowedTools", "mcp__plugin_pando_Pando", "mcp__plugin_pando_pando", "Agent", "Task", "Read", "WebSearch", "WebFetch",
       "--output-format", "stream-json", "--verbose",
     ],
     { encoding: "utf8", input: "", maxBuffer: 64 * 1024 * 1024, timeout: 15 * 60 * 1000 },

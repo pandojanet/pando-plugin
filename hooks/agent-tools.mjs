@@ -1,7 +1,7 @@
 // Each Pando agent's tools, held by name whatever the connection is called (24 Nov).
 //
 // Why a hook: Claude names a connected tool `mcp__<connection>__<tool>`, and the connection's part depends
-// on how Pando was connected — `plugin_pando_pando` through this plugin, `pando` as a connector of one's
+// on how Pando was connected — `plugin_pando_Pando` through this plugin (`plugin_pando_pando` before 27 Nov), `pando` as a connector of one's
 // own, `claude_ai_Pando` from claude.ai, a UUID in the desktop app, different for each teammate. An agent's
 // `tools:` list must name the whole thing, so a list written for one connection left the agent with no
 // tools at all on another, and Claude refused to start it. Claude Code has no name for "this plugin's

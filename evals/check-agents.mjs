@@ -63,7 +63,7 @@ const briefProblem = (text) => {
 {
   const a = { tools: ["WebFetch", "search_records"], accounts: false };
   const ok = (tool, want) => decide(tool, a).allow === want || fail(`hook: ${tool} should be ${want ? "allowed" : "refused"}`);
-  for (const p of ["mcp__plugin_pando_pando__", "mcp__pando__", "mcp__claude_ai_Pando__", "mcp__29882e05-23cb-5f75-9c2d-95ba70d8644d__"]) ok(p + "search_records", true);
+  for (const p of ["mcp__plugin_pando_Pando__", "mcp__plugin_pando_pando__", "mcp__pando__", "mcp__claude_ai_Pando__", "mcp__29882e05-23cb-5f75-9c2d-95ba70d8644d__"]) ok(p + "search_records", true);
   ok("mcp__pando__propose_event", false);
   ok("mcp__pando__approve_proposal", false);
   ok("WebFetch", true);
