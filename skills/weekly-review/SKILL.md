@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Writes Pando's weekly review for the founder — last week's sign-ups and questions against the seven before, the topics Pando could not answer, how the Saturday digest did, cost per useful answer, and up to three experiments to decide — and on the first Monday of a month adds the monthly review. Use for "the weekly review", "how was the week", or when a scheduled task runs /pando:weekly-review.
+description: "Writes Pando's weekly review for the founder — last week's sign-ups and questions against the seven before, the topics Pando could not answer, how the Saturday digest did, cost per useful answer, and up to three experiments to decide — and on the first Monday of a month adds the monthly review; delivered as one page in Pando's look (the same page, updated each week). Use for \"the weekly review\", \"how was the week\", or when a scheduled task runs /pando:weekly-review."
 ---
 
 # Weekly review
@@ -80,6 +80,38 @@ Cowork schedules daily or weekly, not monthly. So when this review runs on the f
 (the date is 1–7), finish it, then follow the `monthly-review` skill for the month that just ended and
 put it below, under its own heading.
 
+## Deliver it as a page in Pando's look
+
+The template above is the content. Write it first; then deliver it as one designed page.
+
+1. **Where.** If this session has the Artifact tools (`list_artifacts`, `get_artifact`, `publish_version`),
+   keep ONE artifact per report and publish each new review as its next version:
+   `list_artifacts` with query "Pando — Weekly review"; when one of yours is listed, `get_artifact` for its live version
+   and `publish_version` with that `base_version` (and `shared_live` exactly as `get_artifact` reports it);
+   when none is listed, create it with title "Pando — Weekly review" and icon "chart". The page always shows the latest
+   review, with its date in the header.
+2. **The page.** One self-contained HTML document: inline CSS, no external fonts, images or scripts.
+   - Colours: warm paper #F7F6F0 background, deep moss #26331D text, green #587A4A, gold #D9A31C as the
+     highlight; cards in white with a soft border. Font: a rounded system sans stack. Max width ~760px,
+     comfortable on a phone.
+   - Header: the Pando leaf mark drawn in inline SVG, "Pando — Weekly review", the week it covers (Monday–Sunday dates) and "Pasadena time".
+     In the holiday season (Nov 25 – Jan 6) add a thin festive band to the header — string-light dots, a
+     small pine sprig, gold sparkle, drawn in inline SVG/CSS — decoration only, never behind a number.
+   - **Growth:** number tiles for sign-ups, questions asked and answered — last week, with the 7-week average beneath — and a small bar row of the last 8 complete weeks' sign-ups drawn in CSS from `joined_by_week`, each bar labelled with its exact count. Then one card per numbered section, in the template's order; **Demand gaps** as topic chips with their counts; **Experiments** as cards with Try · Success means · Cost. On the first Monday of a month the monthly review follows as its own section, under its own heading.
+   - **What went wrong:** one card per problem with a severity pill (critical #B3263A, high amber, low
+     grey) and rows Owner · Next step · By when · Cost · Founder's yes. Nothing went wrong: one green line.
+   - **Needs you:** each item with its count, its age when it has one, and a link to its page
+     (pando.is/admin/...).
+   - **Decisions:** numbered yes/no questions in a highlighted card at the end.
+   - Footer: "Read-only · numbers from Pando's tools at <time, Pasadena> · nothing was changed".
+   - Every number on the page is the review's own number; no chart, total or trend the template does
+     not have. Never a parent's name, phone or email, and no parent's words beyond what the template
+     already quotes.
+3. **The message.** In the chat — or with `SendUserMessage` in a scheduled run — the page link and the
+   three lines that matter most: last week's sign-ups and questions against their averages, the biggest problem, and the first decision.
+4. **No Artifact tools, or publishing fails:** give the full text review from the template, then one line
+   saying the page could not be made and why. Never stop the review for it.
+
 ## Done when
 
-Every section has numbers from the tools or says why not, and the review ends with at most three decisions.
+Every section has numbers from the tools or says why not, and the review ends with at most three decisions. When the Artifact tools are there, the page is published and its link given.
