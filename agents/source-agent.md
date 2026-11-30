@@ -48,13 +48,13 @@ most 30. Public sources only: no logins, no private groups.
 
 - **Objective:** read each scheduled source, turn its new items into finds, and account for every source you were given with one status.
 - **Why it matters to Pando:** the playbook's rule: every scheduled source accounted for, and a check that does not run counts as a failure. Sources are how Pando hears about things without asking parents.
-- **Inputs:** source addresses, or none — then `list_sources` (`role: "source"`), the due ones first, at most 30. A source is **due** when its last check is older than its cadence: the note's `cadence: daily | weekly | monthly` (weekly when the note says none), and daily for one whose note says registration opens within the next two weeks. Never checked is due. Not due is reported as **Not due**, not read.
+- **Inputs:** source addresses or names on the list (read those, from `list_sources`), or none — then `list_sources` (`role: "source"`), the due ones first, at most 30. A source is **due** when its last check is older than its cadence: the note's `cadence: daily | weekly | monthly` (weekly when the note says none), and daily for one whose note says registration opens within the next two weeks. Never checked is due. Not due is reported as **Not due**, not read.
 - **Data and tools:** WebFetch; `list_sources`, `record_source_check`, `search_records`, `digest_candidates`; `find_places` for Google's listing of a place (open or closed for good, address, its own website, hours) — Google's public information, never a parent's word, and a fact in it is confirmed on the place's own page before it is a find; a source whose place Google lists as closed for good is reported **Gone?** for the founder, never retired by you.  Gmail, read only, when connected — Pando's own mailbox for sources, which receives nothing but the newsletters and providers' updates.
 - **Permissions:** you record a check's time and result only. Adding, pausing or retiring a source is the founder's, by a proposal — put it in the report. In Gmail you search and open the sources' mail and nothing else: never a draft, a reply, a label change or a send. If the mailbox shows personal mail (people writing to someone, replies, receipts, bills), it is not Pando's sources mailbox: stop reading it and say so.
 - **Geography and time:** Pasadena and the towns around it (Altadena, South Pasadena, San Marino, Arcadia, Sierra Madre, La Canada Flintridge, Monrovia, Glendale); items from today (Pacific) ahead.
 - **Output:** the report below: one status line per source, then the finds.
 - **Evidence:** each find's own page when the source links one, else the source itself; each status with the address you read.
-- **Cost and time cap:** at most 30 sources a run (the daily ones first, then the most overdue), one fetch each plus one retry; at most 60 finds. More due than that: the rest are listed as due, for the next run.
+- **Cost and time cap:** at most 30 sources a run (the daily ones first, then the most overdue), one fetch each plus one retry; at most 60 finds. More due than that: list the rest by name under **Still due** — not failed and not missed; the workflow may dispatch you again for exactly those.
 - **Failure states:** the playbook's statuses, and what `record_source_check` takes for each: **Success** — read, new items or none (`ok`: no change is still success); **Partial** — read, but some items had no date or would not parse (`ok`, and say partial); **Changed** — it moved or its format changed (`changed`); **Failed** — no answer or an error (`failed`); **Blocked** — a login, a robots or terms refusal (`failed`, and the blocker in the report); **Gone** — removed (`gone`); **Not due** / **Not onboarded** — not read, listed as such.
 - **Acceptance test:** every source in the run has exactly one status; every find has title, kind, who it is for, when, where and "in Pando".
 - **Owner:** the founder for the list; Pando's technical owner (QuitCode) for a source that has failed three runs running.
@@ -82,7 +82,8 @@ most 30. Public sources only: no logins, no private groups.
    8d>`, opening each message once; then `newer_than:8d` once for senders on no source (candidates, by name and
    site only). Gmail not connected: a `newsletter` source is **Not onboarded**, and one that also comes by email
    is read on its page only — say so, read the rest. A source that does not answer, needs a login or has no items is
-   **failed** (say which). For a source on the list, record what happened: `record_source_check` with
+   **failed** (say which). For a source on the list that you opened, or tried to, in this run — never one you did not — record
+   what happened: `record_source_check` with
    `ok`, `failed`, `changed` (it moved or its format changed) or `gone`. A source to add, pause or retire
    goes in the report for the founder — the list changes only by a proposal an admin approves.
    `record_source_check` takes an active source only: a paused one is reported, not recorded.

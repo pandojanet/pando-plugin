@@ -24,7 +24,8 @@ Each agent below runs **in the foreground**: wait for its report before the next
 
 1. Dispatch **pando:source-agent** with the addresses given — or with none, and it reads Pando's sources
    & partners list, the due ones first (by each source's cadence), at most 30, recording each check. If its
-   report lists more sources still due, dispatch it once more for those — never more than twice a run. Newsletters and providers' weekly
+   report lists sources under **Still due**, dispatch it once more with exactly those names — never more
+   than twice a run. Newsletters and providers' weekly
    updates are read in Gmail — Pando's own sources mailbox — when Gmail is connected; "read the sources
    inbox" dispatches it with the mailbox alone.
 2. Every source in the run ends with one status (Success, Partial, Changed, Failed, Blocked, Gone, Not due —
