@@ -87,7 +87,8 @@ new or change, a name, and what the founder wants. If that is missing, say so an
      current file lists a connector's tool by its own name: Marketing's `generate-design` is
      `canva:generate-design` in the proposal);
      **model** (`sonnet` unless asked); **account_connectors** true only for an agent that must use Gmail
-     or other accounts connected to Claude. Never Bash, Write or Edit.
+     or other accounts connected to Claude, `"read"` for one that only reads them (a current file with
+     `pando-accounts: read`, the Source agent, keeps `"read"`). Never Bash, Write or Edit.
    A skill or agent never approves, rejects or saves anything — a proposal is decided only by the
    founder's own word in the conversation, a plugin change only on pando.is/admin/proposals — so never
    name such a step.

@@ -46,7 +46,7 @@ in Pando, whether it uses Gmail and other connected accounts). Ask: "Propose it?
 | Target | Fields |
 | --- | --- |
 | skill | `name`, `description` (one line: what it does, then "Use when…"), `instructions` (no frontmatter), `argument_hint` if it takes one |
-| agent | `name`, `description`, `instructions` (its system prompt), `tools`, `model` (sonnet unless asked), `account_connectors: true` only for one that uses Gmail or other connected accounts |
+| agent | `name`, `description`, `instructions` (its system prompt), `tools`, `model` (sonnet unless asked), `account_connectors: true` only for one that uses Gmail or other connected account (`"read"` for one that only reads them, as the Source agent does — keep it when changing that agent)s |
 | connector | `name`, `url` |
 
 `action` is `create`, `update` or `delete`. A refusal says why: fix it once and show it again, or tell her.

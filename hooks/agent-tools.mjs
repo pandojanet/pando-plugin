@@ -15,6 +15,10 @@
 //   - `pando-accounts: true` (an agent that reads Gmail and other connected accounts, whose tool names are
 //     not known ahead) also lets through connected tools that are not Pando's — never a Pando tool the list
 //     leaves out;
+//   - `pando-accounts: read` (30 Nov, the Source agent reading its Gmail label) lets through only those of
+//     them that read: a name that starts with a reading verb (search, get, list, read…) and has no writing
+//     word in it (send, create, draft, delete, modify, add…) — an agent that reads strangers' newsletters
+//     must not be steered into a draft, a Slack message or a new design;
 //   - anything it cannot read is refused for a Pando agent: fail closed.
 //
 // `disallowedTools: Bash, Write, Edit, NotebookEdit` stays in every agent as a fence that does not depend
@@ -46,6 +50,16 @@ const ALWAYS = new Set(["ToolSearch"]);
 /** The part of a connected tool's name that does not depend on the connection. */
 export const ownName = (tool) => (tool.startsWith("mcp__") ? tool.slice(tool.lastIndexOf("__") + 2) : tool);
 
+/** Words that start a connected tool's name when it only reads. */
+const READ_VERB = /^(search|get|read|list|fetch|find|query|lookup|view|download|describe)$/;
+/** Words that make a connected tool's name one that writes, wherever they stand in it. */
+const WRITE_WORDS = new Set(["send", "create", "draft", "drafts", "delete", "remove", "update", "modify", "move", "trash", "archive", "reply", "forward", "post", "write", "upload", "commit", "insert", "set", "add", "edit", "mark", "apply", "share", "publish", "cancel", "accept", "decline", "respond", "schedule", "perform", "generate", "import", "copy", "merge", "resize"]);
+/** Does a connected tool's own name say it only reads? (`pando-accounts: read`) */
+export function readsOnly(own) {
+  const words = own.toLowerCase().split(/[_-]+/).filter(Boolean);
+  return words.length > 0 && READ_VERB.test(words[0]) && !words.some((w) => WRITE_WORDS.has(w));
+}
+
 /** An agent file's `pando-tools:` and `pando-accounts:`; `tools: null` when it has no list. */
 export function readAgent(text) {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
@@ -53,7 +67,8 @@ export function readAgent(text) {
   const list = field("pando-tools");
   return {
     tools: list === null ? null : list.split(",").map((s) => s.trim()).filter(Boolean),
-    accounts: field("pando-accounts") === "true",
+    /* true: every account tool; "read": only those that read (`readsOnly`); false: none. */
+    accounts: field("pando-accounts") === "true" ? true : field("pando-accounts") === "read" ? "read" : false,
   };
 }
 
@@ -63,7 +78,11 @@ export function decide(tool, agent) {
   if (!agent || !agent.tools) return { allow: false, reason: "This Pando agent has no pando-tools list, so it may call nothing." };
   const own = ownName(tool);
   if (agent.tools.includes(own)) return { allow: true };
-  if (agent.accounts && tool.startsWith("mcp__") && !PANDO_ALL.has(own)) return { allow: true };
+  if (agent.accounts === true && tool.startsWith("mcp__") && !PANDO_ALL.has(own)) return { allow: true };
+  if (agent.accounts === "read" && tool.startsWith("mcp__") && !PANDO_ALL.has(own) && readsOnly(own)) return { allow: true };
+  if (agent.accounts === "read" && tool.startsWith("mcp__") && !PANDO_ALL.has(own)) {
+    return { allow: false, reason: `${own} writes or is not plainly a read; this Pando agent may only read its connected accounts.` };
+  }
   return { allow: false, reason: `${own} is not in this Pando agent's pando-tools list (${agent.tools.join(", ")}).` };
 }
 

@@ -74,6 +74,12 @@ const briefProblem = (text) => {
   const acc = { tools: ["Read"], accounts: true };
   if (!decide("mcp__claude_ai_Gmail__search_threads", acc).allow) fail("hook: pando-accounts must let an account's tools through");
   if (decide("mcp__claude_ai_Pando__propose_event", acc).allow) fail("hook: pando-accounts must never let an unlisted Pando tool through");
+  /* 30 Nov: "read" — only an account's reading tools, never one that writes, never an unlisted Pando tool. */
+  const rd = { tools: ["WebFetch", "record_source_check"], accounts: "read" };
+  for (const t of ["mcp__claude_ai_Gmail__search_threads", "mcp__claude_ai_Gmail__get_thread", "mcp__claude_ai_Gmail__list_labels", "mcp__gmail__read_gmail_message", "mcp__claude_ai_Google_Calendar__list_events"])
+    if (!decide(t, rd).allow) fail(`hook: pando-accounts read must let ${t} through`);
+  for (const t of ["mcp__claude_ai_Gmail__create_draft", "mcp__claude_ai_Gmail__send_message", "mcp__claude_ai_Gmail__add_label", "mcp__claude_ai_Gmail__modify_thread", "mcp__claude_ai_Slack__slack_send_message", "mcp__claude_ai_Canva__generate-design", "mcp__claude_ai_Google_Calendar__create_event", "mcp__claude_ai_Pando__propose_event", "mcp__claude_ai_Pando__search_records"])
+    if (decide(t, rd).allow) fail(`hook: pando-accounts read must refuse ${t}`);
   if (!failed) console.log("ok    hooks/agent-tools.mjs  holds a list on any connection; refuses what is not listed");
 }
 
@@ -106,7 +112,7 @@ for (const file of fs.readdirSync(path.join(root, "agents")).filter((f) => f.end
   if (NAMES_DECIDING.test(body)) fail(`${name}: names ${NAMES_DECIDING.exec(body)[0]} — a decision is shared rule 3's, never an agent's step`);
   if (QUITCODE.includes(name) && aboutSource && ABOUT.exec(text)?.[0] !== aboutSource) fail(`${name}: its "About Pando" block is missing or differs from shared/pando-context.md — copy it word for word`);
   if (QUITCODE.includes(name) && briefProblem(text)) fail(`${name}: ${briefProblem(text)} (the Operating Playbook's agent template)`);
-  if (failed === before) console.log(`ok    ${name.padEnd(18)} ${agent.tools.length} tools${agent.accounts ? " + connected accounts" : ""}; writes: ${writes.join(", ") || "none"}${QUITCODE.includes(name) ? "" : "  (added by the client)"}`);
+  if (failed === before) console.log(`ok    ${name.padEnd(18)} ${agent.tools.length} tools${agent.accounts === true ? " + connected accounts" : agent.accounts === "read" ? " + connected accounts, read only" : ""}; writes: ${writes.join(", ") || "none"}${QUITCODE.includes(name) ? "" : "  (added by the client)"}`);
 }
 
 /* The hook is wired: every tool call, the script by the plugin's own path. */

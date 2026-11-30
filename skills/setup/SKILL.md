@@ -31,12 +31,16 @@ whose call says it needs sign-in, is **not connected**. Read nothing more than t
 | **Canva** | one Canva read tool, e.g. `search-designs` | their own Canva account |
 | **Supabase** | `list_tables` | their own Supabase account with access to Pando's project |
 | **PostHog** | one PostHog read tool that lists projects or insights | their own PostHog account with access to Pando's organisation |
-| **Gmail** | only whether its tools are there — read no mail | their own Google account |
+| **Gmail** | only whether its tools are there — read no mail; then whether the label `pando-sources` exists (`list_labels`) | their own Google account |
 | **Google Calendar** | only whether its tools are there — read no events | their own Google account |
 
 Show the result as one short table: connector · ✅ connected / ❌ not yet · what it is for (Pando: every
 number and record · Canva: Marketing designs the posts · Supabase and PostHog: raw data the Pando tools
 do not give, read-only · Gmail: partner replies · Calendar: the day beside the morning brief).
+
+Gmail connected but no `pando-sources` label: say how to make one — in Gmail, a label named **pando-sources**
+and a filter that puts in it what is sent to the address the newsletters are subscribed with (a +alias such
+as `name+pando@…`, or a group address): only that label is ever read by Pando's Source agent.
 
 Pando answering "switched off": an admin turns Pando MCP on at pando.is/admin/mcp — say so and go on
 with the others.

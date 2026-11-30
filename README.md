@@ -22,7 +22,9 @@ Pando is on Claude **Team**, so the plugin reaches everyone through the organiza
 2. **Each person:** on the plugin's **Connectors** tab, connect **Pando** and sign in with your Pando
    admin login. (Pando connected another way — your own connector, an organization connector — works
    too, named **Pando** when you add it; the agents hold to their tool lists on any connection, see *What is here*.) Connect **Canva** on the same tab with your own Canva account — the Marketing agent designs the week's
-   posts there as drafts. Also connect **Gmail** and **Google Calendar** under Customize → Connectors — the
+   posts there as drafts. Also connect **Gmail** (for sources: subscribe the newsletters with a +alias or a group address, and give
+   Gmail a filter that puts those mails under the label **pando-sources** — the Source agent reads that label
+   only, never the rest of the mailbox) and **Google Calendar** under Customize → Connectors — the
    partner and daily-brief work reads them (read only: the Coordinator's calendar holds and reminders
    are not built — the features sheet still has them *to confirm*). An admin must have switched Pando MCP on at
    pando.is/admin/mcp.
