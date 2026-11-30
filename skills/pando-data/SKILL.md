@@ -39,6 +39,7 @@ more tools decide a waiting proposal — used only as shared rule 3 says, never 
 | Texts as Twilio recorded them: delivered, read, failed and why (error codes), SMS / MMS / RCS, segments and price, per day and template — and texts Twilio failed that Pando never heard about | `messages_summary` (`from`, `to`, at most 31 days) | read |
 | Set or change the monthly SMS or AI budget — only the figure the person says here | shared rule 3 (the half not named stays) | decide |
 | How hard Pando leans on contributors: requests, replies, PASSes, who cannot be asked today and why, opt-outs after a request | `contributor_load` (`days`: 1 for a day, 7 for a week) | read |
+| A place on Google: open or closed for good, address, its own website, weekly hours — Google's public listing, never a parent's word; no phones, ratings or reviews | `find_places` (`query`, `near`: a town, `limit` ≤ 10) | read |
 | Sources & partners Pando reads and works with | `list_sources` (role, kind, status) | read |
 | Proposals and decisions | `list_proposals` (`status`) | read |
 | Change a record | `propose_record_edit` | propose |

@@ -64,7 +64,7 @@ kind **read** in the `pando-data` catalogue to **Allow** — today:
 
 `pando_overview`, `parents_totals`, `questions_totals`, `records_totals`, `impact_totals`,
 `daily_activity`, `what_went_wrong`, `delivery_health`, `demand_by_place`, `unanswered_questions`,
-`digest_weeks`, `digest_candidates`, `list_proposals`, `costs_summary`, `messages_summary`,
+`digest_weeks`, `digest_candidates`, `list_proposals`, `costs_summary`, `messages_summary`, `find_places`,
 `contributor_load`, `search_records`, `get_record`, `list_sources`, `read_plugin`.
 
 Where: Claude — Customize → Connectors (or the plugin's Connectors tab) → **Pando** → each tool →
