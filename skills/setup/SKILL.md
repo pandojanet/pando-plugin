@@ -31,16 +31,15 @@ whose call says it needs sign-in, is **not connected**. Read nothing more than t
 | **Canva** | one Canva read tool, e.g. `search-designs` | their own Canva account |
 | **Supabase** | `list_tables` | their own Supabase account with access to Pando's project |
 | **PostHog** | one PostHog read tool that lists projects or insights | their own PostHog account with access to Pando's organisation |
-| **Gmail** | only whether its tools are there — read no mail; then whether the label `pando-sources` exists (`list_labels`) | their own Google account |
+| **Gmail** | only whether its tools are there — read no mail | Pando's own sources mailbox (the newsletters are subscribed to it), not a personal one |
 | **Google Calendar** | only whether its tools are there — read no events | their own Google account |
 
 Show the result as one short table: connector · ✅ connected / ❌ not yet · what it is for (Pando: every
 number and record · Canva: Marketing designs the posts · Supabase and PostHog: raw data the Pando tools
 do not give, read-only · Gmail: partner replies · Calendar: the day beside the morning brief).
 
-Gmail connected but no `pando-sources` label: say how to make one — in Gmail, a label named **pando-sources**
-and a filter that puts in it what is sent to the address the newsletters are subscribed with (a +alias such
-as `name+pando@…`, or a group address): only that label is ever read by Pando's Source agent.
+Gmail is for Pando's sources: connect the mailbox the newsletters and providers' updates go to — one that
+receives nothing else. The Source agent reads it, read only; it stops if the mailbox looks personal.
 
 Pando answering "switched off": an admin turns Pando MCP on at pando.is/admin/mcp — say so and go on
 with the others.
@@ -71,13 +70,14 @@ kind **read** in the `pando-data` catalogue to **Allow** — today:
 Where: Claude — Customize → Connectors (or the plugin's Connectors tab) → **Pando** → each tool →
 **Allow**. Claude Code — allow them when first asked, "for this session" or "always".
 
-Keep on **Ask**: the `propose_*` tools, `record_source_check`, `propose_plugin_change`, and every tool
+If the daily source check will be scheduled, `record_source_check` too (it only records that a source was
+read and how), and Gmail's reading tools. Keep on **Ask**: the `propose_*` tools, `propose_plugin_change`, and every tool
 that decides (shared rule 3). Say in one line why: a change to Pando is the person's own click.
 
 ## 4. Schedule the briefs
 
-Follow `/pando:setup-schedules` from its step 2: the daily brief at 8:00 and the weekly review on
-Monday (the monthly review rides on the first Monday). Skip it if the person does not want them now.
+Follow `/pando:setup-schedules` from its step 2: the daily source check at 7:00, the daily brief at 8:00
+and the weekly review on Monday (the monthly review rides on the first Monday). Skip it if the person does not want them now.
 
 ## 5. Show it works
 

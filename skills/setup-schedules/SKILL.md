@@ -1,6 +1,6 @@
 ---
 name: setup-schedules
-description: Sets up Pando's scheduled work in Claude Cowork with the person — the daily brief every morning and the weekly review every Monday (with the monthly review on the first Monday) — and the connector permissions they need to run on their own. Use when someone says "set up my briefs", "schedule the daily report", "make the reports automatic" — and as the schedule step of `/pando:setup`, which connects everything first.
+description: Sets up Pando's scheduled work in Claude Cowork with the person — the daily source check and the daily brief every morning, and the weekly review every Monday (with the monthly review on the first Monday) — and the connector permissions they need to run on their own. Use when someone says "set up my briefs", "schedule the daily report", "make the reports automatic" — and as the schedule step of `/pando:setup`, which connects everything first.
 ---
 
 # Set up the scheduled briefs
@@ -21,7 +21,7 @@ Call `pando_overview`.
 Ask whether Google Calendar is connected (Customize → Connectors). It is optional: with it, the daily
 brief puts the person's day next to Pando's numbers.
 
-## 2. Create the two tasks
+## 2. Create the three tasks
 
 Propose each task in turn as a scheduled task, with exactly these values, and let the person confirm it
 (**Schedule**). If proposing a schedule is not offered here, tell them: Cowork → **Scheduled** → **New
@@ -32,6 +32,7 @@ same values in words.
 | --- | --- | --- | --- |
 | Pando daily brief | Daily | 8:00 am | Run /pando:daily-brief and show me the brief. |
 | Pando weekly review | Weekly, Monday | 8:30 am | Run /pando:weekly-review and show me the review (it adds the monthly review on the first Monday). |
+| Pando source checks | Daily | 7:00 am | Run /pando:source-checks: read the sources due today and the sources mailbox, and show me the finds, the failed and the missed sources. Propose nothing. |
 
 Times are the person's own time zone; Pando's numbers are on Pasadena's clock either way. Do not pick a
 folder for these tasks: a folder makes a task run only while their computer is on.
@@ -46,7 +47,9 @@ Connectors → **Pando**, set every tool of kind **read** in the `pando-data` ca
 `digest_weeks`, `digest_candidates`, `list_proposals`, `costs_summary`, `messages_summary`,
 `contributor_load`, `search_records`, `get_record`, `list_sources`, `read_plugin`.
 
-Keep the `propose_*` tools, `record_source_check` and the two tools that decide a proposal on **Ask**:
+The daily source check also needs `record_source_check` on **Allow** — it only writes down when a source was
+read and how that went — and, when Gmail is connected, Gmail's reading tools (search, open a thread). Keep
+the `propose_*` tools and every tool that decides on **Ask**:
 the briefs never use them, and a scheduled task never decides — a proposal is decided only by a person,
 in a conversation (shared rule 3).
 

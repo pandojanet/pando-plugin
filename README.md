@@ -22,9 +22,9 @@ Pando is on Claude **Team**, so the plugin reaches everyone through the organiza
 2. **Each person:** on the plugin's **Connectors** tab, connect **Pando** and sign in with your Pando
    admin login. (Pando connected another way — your own connector, an organization connector — works
    too, named **Pando** when you add it; the agents hold to their tool lists on any connection, see *What is here*.) Connect **Canva** on the same tab with your own Canva account — the Marketing agent designs the week's
-   posts there as drafts. Also connect **Gmail** (for sources: subscribe the newsletters with a +alias or a group address, and give
-   Gmail a filter that puts those mails under the label **pando-sources** — the Source agent reads that label
-   only, never the rest of the mailbox) and **Google Calendar** under Customize → Connectors — the
+   posts there as drafts. Also connect **Gmail** — Pando's own sources mailbox, which receives nothing but the newsletters and
+   providers' updates (the Source agent reads it, read only, and stops if it looks personal) — and **Google
+   Calendar** under Customize → Connectors — the
    partner and daily-brief work reads them (read only: the Coordinator's calendar holds and reminders
    are not built — the features sheet still has them *to confirm*). An admin must have switched Pando MCP on at
    pando.is/admin/mcp.
@@ -35,8 +35,8 @@ Pando is on Claude **Team**, so the plugin reaches everyone through the organiza
    role; PostHog lists no tool that changes anything), and the plugin's rules keep them to counts —
    they can see parents' details, so the Pando connector comes first (shared rule 7).
 3. **Scheduled work.** A plugin cannot schedule itself; say *"set up my briefs"* (or run
-   `/pando:setup-schedules`) and Claude walks you through two Cowork scheduled tasks — the daily brief at
-   8am and the weekly review on Monday (the monthly review rides on the first Monday) — and the Pando
+   `/pando:setup-schedules`) and Claude walks you through three Cowork scheduled tasks — the daily source check at
+   7am, the daily brief at 8am and the weekly review on Monday (the monthly review rides on the first Monday) — and the Pando
    read tools to set to *Allow* so they run on their own. A scheduled task never decides a proposal.
 4. Ask for numbers ("how did sign-ups do this month?"), look up a record, or ask an agent to check a fact —
    any change comes back as a proposal: Claude shows it and asks, and on your yes or no calls
