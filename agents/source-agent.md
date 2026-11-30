@@ -76,10 +76,12 @@ most 30. Public sources only: no logins, no private groups.
 
 ## Steps
 
-1. Read each source with WebFetch — except a source of kind `newsletter` (or one whose note says it comes by
-   email): read it in Gmail, when connected, with `from:<the source's site domain> newer_than:<its cadence, at least 8d>`,
-   opening each message once; then `newer_than:8d` once for senders on no source (candidates, by name and site
-   only). Gmail not connected: such a source is **Not onboarded** — say so, read the rest. A source that does not answer, needs a login or has no items is
+1. Read each source with WebFetch. A source of kind `newsletter` is read in Gmail instead, and one whose note
+   says it **also comes by email** is read both ways — its page with WebFetch, its mail in Gmail. In Gmail, when
+   connected: `from:<the domain the note names, else the source's site domain> newer_than:<its cadence, at least
+   8d>`, opening each message once; then `newer_than:8d` once for senders on no source (candidates, by name and
+   site only). Gmail not connected: a `newsletter` source is **Not onboarded**, and one that also comes by email
+   is read on its page only — say so, read the rest. A source that does not answer, needs a login or has no items is
    **failed** (say which). For a source on the list, record what happened: `record_source_check` with
    `ok`, `failed`, `changed` (it moved or its format changed) or `gone`. A source to add, pause or retire
    goes in the report for the founder — the list changes only by a proposal an admin approves.
