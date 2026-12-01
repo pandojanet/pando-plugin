@@ -32,7 +32,9 @@ const MAY_WRITE = {
  * like Pando's, and only while the connector is in .mcp.json — remove the connector and the agent fails here.
  */
 const CONNECTOR_TOOLS = {
-  canva: ["generate-design", "get-create-design-async-job", "create-design-from-candidate", "create-design-from-brand-template", "get-design", "get-design-content", "get-design-pages", "get-design-thumbnail", "start-editing-transaction", "perform-editing-operations", "commit-editing-transaction", "cancel-editing-transaction", "list-brand-kits", "search-brand-templates", "upload-asset-from-url", "get-export-formats", "export-design"],
+  /* Canva's documented tools (canva.dev/docs/mcp/tools, 1 Dec) plus read-design and edit-design, which Canva's
+     help says replaced nine design tools and which the founder's live connector offered on 30 Nov. */
+  canva: ["upload-asset-from-url", "get-assets", "create-upload-url", "autofill-design", "get-brand-template-dataset", "get-design-dataset", "search-brand-templates", "list-brand-kits", "create-design-from-brand-template", "create-brand-template-draft", "publish-brand-template", "comment-on-design", "reply-to-comment", "list-comments", "list-replies", "search-designs", "get-design", "get-design-pages", "get-design-content", "get-presenter-notes", "get-export-formats", "generate-design", "create-design-from-candidate", "create-design", "get-create-design-async-job", "copy-design", "merge-designs", "import-design-from-url", "resolve-shortlink", "export-design", "generate-image", "get-generate-image-job", "remove-background", "separate-image-layers", "get-separate-image-layers-job", "create-folder", "list-folder-items", "search-folders", "move-item-to-folder", "resize-design", "start-editing-transaction", "perform-editing-operations", "commit-editing-transaction", "cancel-editing-transaction", "get-design-thumbnail", "help", "read-design", "edit-design"],
 };
 const declared = Object.keys(JSON.parse(fs.readFileSync(path.join(root, ".mcp.json"), "utf8")).mcpServers ?? {});
 const connectorOwns = (t) => Object.entries(CONNECTOR_TOOLS).some(([c, tools]) => declared.includes(c) && tools.includes(t) && !PANDO_ALL.has(t));
